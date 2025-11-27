@@ -4,6 +4,16 @@
  */
 package project;
 
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import java.sql.Connection;
+
 /**
  *
  * @author user
@@ -15,7 +25,63 @@ public class Employee extends javax.swing.JFrame {
      */
     public Employee() {
         initComponents();
+               try {
+            Connection();
+            loadTableData();
+
+        } catch (SQLException ex) {
+            Logger.getLogger(Attendance.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
     }
+
+    Connection con;
+    Statement st;
+
+    private static final String DbName = "login";
+    private static final String DbDriver = "com.mysql.cj.jdbc.Driver";
+    private static final String DbUrl = "jdbc:mysql://localhost:3306/" + DbName;
+    private static final String DbUser = "root";
+    private static final String DbPass = "";
+
+    public void Connection() throws SQLException {
+        try {
+            Class.forName(DbDriver);
+            con = DriverManager.getConnection(DbUrl, DbUser, DbPass);
+            st = con.createStatement();
+            if (con != null) {
+                System.out.println("Connection Success");
+            }
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(Attendance.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+    }
+
+    public void loadTableData() {
+        String sql = "SELECT Work, Name, Department, Status, Date FROM designator";
+
+        try (PreparedStatement pst = con.prepareStatement(sql); java.sql.ResultSet rs = pst.executeQuery()) {  // Fully qualified
+
+            DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+            model.setRowCount(0);
+
+            while (rs.next()) {
+                String name = rs.getString("Name");
+                String work = rs.getString("Work");
+                String Department = rs.getString("Department");
+                String Status = rs.getString("Status");
+                String Date = rs.getString("Date");
+
+                model.addRow(new Object[]{ name ,work , Department, Status, Date});
+            }
+
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Error Loading Data: " + ex.getMessage());
+            ex.printStackTrace();
+        }
+    }
+   
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -38,7 +104,6 @@ public class Employee extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
-        jButton13 = new javax.swing.JButton();
         jButton14 = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
 
@@ -217,15 +282,6 @@ public class Employee extends javax.swing.JFrame {
         });
         getContentPane().add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 260, 170, 20));
 
-        jButton13.setText("Remove");
-        jButton13.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jButton13.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton13ActionPerformed(evt);
-            }
-        });
-        getContentPane().add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 260, -1, 20));
-
         jButton14.setText("Search");
         jButton14.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton14.addActionListener(new java.awt.event.ActionListener() {
@@ -275,10 +331,6 @@ public class Employee extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton14ActionPerformed
 
-    private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton13ActionPerformed
-
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField1ActionPerformed
@@ -321,7 +373,6 @@ public class Employee extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton13;
     private javax.swing.JButton jButton14;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;

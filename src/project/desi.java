@@ -16,6 +16,8 @@ import javax.swing.table.DefaultTableModel;
 import java.sql.*;
 import javax.swing.JFrame;
 import javax.swing.ListSelectionModel;
+import java.util.UUID;
+import javax.swing.JTextField;
 
 /**
  *
@@ -50,7 +52,7 @@ public class desi extends javax.swing.JFrame {
                 }
             });
         } catch (SQLException ex) {
-            Logger.getLogger(Login.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(Register.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
 
@@ -147,17 +149,19 @@ public class desi extends javax.swing.JFrame {
         remove = new javax.swing.JButton();
         edit = new javax.swing.JButton();
         jButton13 = new javax.swing.JButton();
-        j2 = new javax.swing.JTextField();
         jScrollPane3 = new javax.swing.JScrollPane();
         jTable3 = new javax.swing.JTable();
-        j3 = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
         j1 = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
         jLabel7 = new javax.swing.JLabel();
         search = new javax.swing.JTextField();
+        j3 = new javax.swing.JComboBox<>();
+        jLabel5 = new javax.swing.JLabel();
+        j2 = new javax.swing.JTextField();
+        j4 = new javax.swing.JComboBox<>();
+        stat = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -313,7 +317,7 @@ public class desi extends javax.swing.JFrame {
                 removeActionPerformed(evt);
             }
         });
-        getContentPane().add(remove, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 250, -1, 20));
+        getContentPane().add(remove, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 250, -1, 20));
 
         edit.setText("Edit");
         edit.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -322,7 +326,7 @@ public class desi extends javax.swing.JFrame {
                 editActionPerformed(evt);
             }
         });
-        getContentPane().add(edit, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 250, -1, 20));
+        getContentPane().add(edit, new org.netbeans.lib.awtextra.AbsoluteConstraints(912, 520, 140, 40));
 
         jButton13.setText("Add");
         jButton13.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -333,19 +337,12 @@ public class desi extends javax.swing.JFrame {
         });
         getContentPane().add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 250, -1, 20));
 
-        j2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                j2ActionPerformed(evt);
-            }
-        });
-        getContentPane().add(j2, new org.netbeans.lib.awtextra.AbsoluteConstraints(940, 250, 170, 20));
-
         jTable3.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "Name", "Worker ID", "Work"
+                "Name", "Employee ID", "Work"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -366,7 +363,6 @@ public class desi extends javax.swing.JFrame {
         }
 
         getContentPane().add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 290, 781, 221));
-        getContentPane().add(j3, new org.netbeans.lib.awtextra.AbsoluteConstraints(1190, 250, 135, -1));
 
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel4.setText("Name");
@@ -378,10 +374,6 @@ public class desi extends javax.swing.JFrame {
         jLabel6.setDisplayedMnemonicIndex(1);
         getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1150, 250, -1, -1));
 
-        jLabel5.setText("ID");
-        jLabel5.setDisplayedMnemonicIndex(1);
-        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 250, -1, -1));
-
         j1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 j1ActionPerformed(evt);
@@ -389,7 +381,7 @@ public class desi extends javax.swing.JFrame {
         });
         getContentPane().add(j1, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 250, 170, 20));
 
-        jButton1.setText("SAVE CHANGES");
+        jButton1.setText("Update");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton1ActionPerformed(evt);
@@ -406,6 +398,29 @@ public class desi extends javax.swing.JFrame {
             }
         });
         getContentPane().add(search, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 160, 190, -1));
+
+        j3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Head Chef", "Sous Chef", "Cook", "Head Waiter", "Waiter", "Dishwasher", "Cleaning Staff", " " }));
+        getContentPane().add(j3, new org.netbeans.lib.awtextra.AbsoluteConstraints(1190, 250, -1, -1));
+
+        jLabel5.setText("ID");
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(930, 250, -1, -1));
+
+        j2.setEditable(false);
+        j2.setBorder(null);
+        j2.setOpaque(true);
+        getContentPane().add(j2, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 250, 150, -1));
+
+        j4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Working", "On Leave", "Terminated", "On Vacation", "Sick Leave", "No Status" }));
+        j4.setSelectedIndex(5);
+        j4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                j4ActionPerformed(evt);
+            }
+        });
+        getContentPane().add(j4, new org.netbeans.lib.awtextra.AbsoluteConstraints(1220, 220, -1, -1));
+
+        stat.setText("Status:");
+        getContentPane().add(stat, new org.netbeans.lib.awtextra.AbsoluteConstraints(1180, 220, -1, -1));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/HKW2.jpg"))); // NOI18N
         jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -455,7 +470,7 @@ public class desi extends javax.swing.JFrame {
 
         String empID = jTable3.getValueAt(selectedRow, 1).toString();
         int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete this row?", "Confirm Deletion",
-                 JOptionPane.YES_NO_OPTION);
+                JOptionPane.YES_NO_OPTION);
 
         if (confirm == JOptionPane.YES_OPTION) {
             try {
@@ -484,17 +499,15 @@ public class desi extends javax.swing.JFrame {
         String id = jTable3.getValueAt(SelectedRow, 1).toString();
         String work = jTable3.getValueAt(SelectedRow, 2).toString();
 
-        j1.setText(name);
-        j2.setText(id);
-        j3.setText(work);
-
-        j2.setEditable(true);
-
         int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to edit this row?", "Confirm edit",
                 JOptionPane.YES_NO_OPTION);
         String empID = jTable3.getValueAt(SelectedRow, 1).toString();
         if (confirm == JOptionPane.YES_OPTION) {
             try {
+                j1.setText(name);
+                j2.setText(id);
+                j3.setSelectedItem(work);
+                
                 String sql = "delete from designator where empID = '" + empID + "'";
                 st.executeUpdate(sql);
 
@@ -510,22 +523,23 @@ public class desi extends javax.swing.JFrame {
         } else {
             j1.setText("");
             j2.setText("");
-            j3.setText("");
+
         }
     }//GEN-LAST:event_editActionPerformed
 
     private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
         String name = j1.getText();
-        String id = j2.getText();
-        String work = j3.getText();
-
-        if (name.isEmpty() || id.isEmpty() || work.isEmpty()) {
+        
+        String id = UUID.randomUUID().toString().substring(0, 11).replaceAll("[^0-9]", "");
+        String work = j3.getSelectedItem().toString();
+        String status = j4.getSelectedItem().toString();
+        if (name.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please Fill out all the fields!");
             return;
         }
 
         try {
-            String sql = " INSERT INTO designator (Name, empID, Work) VALUES ('" + name + "','" + id + "','" + work + "')";
+            String sql = " INSERT INTO designator (Name, empID, Work, Status) VALUES ('" + name + "','" + id + "','" + work + "','" + status + "')";
             st.executeUpdate(sql);
 
             DefaultTableModel Model = (DefaultTableModel) jTable3.getModel();
@@ -533,8 +547,6 @@ public class desi extends javax.swing.JFrame {
             Model.addRow(new Object[]{name, id, work});
 
             j1.setText("");
-            j2.setText("");
-            j3.setText("");
 
             JOptionPane.showMessageDialog(this, "Data Added Successfully!");
 
@@ -544,10 +556,6 @@ public class desi extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButton13ActionPerformed
 
-    private void j2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_j2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_j2ActionPerformed
-
     private void j1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_j1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_j1ActionPerformed
@@ -556,20 +564,22 @@ public class desi extends javax.swing.JFrame {
         // TODO add your handling code here:
         String name = j1.getText();
         String id = j2.getText();
-        String work = j3.getText();
+        String work = j3.getSelectedItem().toString();
+        String status = j4.getSelectedItem().toString();
 
-        if (name.isEmpty() || id.isEmpty() || work.isEmpty()) {
+        if (name.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please fill out all of the fields!");
         }
 
         try {
-            String checksql = "select * from designator where empID = '" + id + "'";
+            String checksql = "select * from designator where empID = '" + name + "'";
             java.sql.ResultSet rs = st.executeQuery(checksql);
 
             DefaultTableModel Model = (DefaultTableModel) jTable3.getModel();
 
             if (rs.next()) {
-                String updateSQL = "update designator set Name='" + name + "', Work = '" + work + "' + empID = '" + id + "'";
+                String updateSQL = "update designator set Name='" + name + "' Work = '" + work + "' + empID = '" + id + 
+                         "' + Status = '" + status + "'";
                 st.executeUpdate(updateSQL);
 
                 int rowcount = Model.getRowCount();
@@ -584,7 +594,7 @@ public class desi extends javax.swing.JFrame {
 
                 JOptionPane.showMessageDialog(this, "Record Updated Successfully");
             } else {
-                String sql = "insert into designator (Name,empid,Work) values ('" + name + "','" + id + "','" + work + "')";
+                String sql = "insert into designator (Name,empid,Work,Status) values ('" + name + "','" + id + "','" + work + "','" + status + "')";
                 st.executeUpdate(sql);
                 Model.addRow(new Object[]{name, id, work});
                 JOptionPane.showMessageDialog(this, "Data added Successfully");
@@ -592,9 +602,9 @@ public class desi extends javax.swing.JFrame {
 
             j1.setText("");
             j2.setText("");
-            j3.setText("");
-
-            j2.setEditable(true);
+            j3.setSelectedItem(work);
+            j4.setSelectedItem(status);
+            
         } catch (SQLException a) {
             JOptionPane.showMessageDialog(this, "Error: " + a.getMessage());
         }
@@ -603,6 +613,10 @@ public class desi extends javax.swing.JFrame {
     private void searchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_searchActionPerformed
+
+    private void j4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_j4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_j4ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -643,7 +657,8 @@ public class desi extends javax.swing.JFrame {
     private javax.swing.JButton edit;
     private javax.swing.JTextField j1;
     private javax.swing.JTextField j2;
-    private javax.swing.JTextField j3;
+    private javax.swing.JComboBox<String> j3;
+    private javax.swing.JComboBox<String> j4;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton13;
     private javax.swing.JButton jButton2;
@@ -664,5 +679,6 @@ public class desi extends javax.swing.JFrame {
     private javax.swing.JTable jTable3;
     private javax.swing.JButton remove;
     private javax.swing.JTextField search;
+    private javax.swing.JLabel stat;
     // End of variables declaration//GEN-END:variables
 }

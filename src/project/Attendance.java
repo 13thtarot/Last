@@ -4,6 +4,18 @@
  */
 package project;
 
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import project.Register;
+import project.desi;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author user
@@ -15,6 +27,61 @@ public class Attendance extends javax.swing.JFrame {
      */
     public Attendance() {
         initComponents();
+        try {
+            Connection();
+            loadTableData();
+
+        } catch (SQLException ex) {
+            Logger.getLogger(Attendance.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+    }
+
+    Connection con;
+    Statement st;
+
+    private static final String DbName = "login";
+    private static final String DbDriver = "com.mysql.cj.jdbc.Driver";
+    private static final String DbUrl = "jdbc:mysql://localhost:3306/" + DbName;
+    private static final String DbUser = "root";
+    private static final String DbPass = "";
+
+    public void Connection() throws SQLException {
+        try {
+            Class.forName(DbDriver);
+            con = DriverManager.getConnection(DbUrl, DbUser, DbPass);
+            st = con.createStatement();
+            if (con != null) {
+                System.out.println("Connection Success");
+            }
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(Attendance.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+    }
+
+    public void loadTableData() {
+        String sql = "SELECT empID, Name, Timein, Timeout, Date FROM designator";
+
+        try (PreparedStatement pst = con.prepareStatement(sql); java.sql.ResultSet rs = pst.executeQuery()) {  // Fully qualified
+
+            DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+            model.setRowCount(0);
+
+            while (rs.next()) {
+                String name = rs.getString("Name");
+                String id = rs.getString("empID");
+                String Timein = rs.getString("Timein");
+                String Timeout = rs.getString("Timeout");
+                String Date = rs.getString("Date");
+
+                model.addRow(new Object[]{id, name, Timein, Timeout, Date});
+            }
+
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Error Loading Data: " + ex.getMessage());
+            ex.printStackTrace();
+        }
     }
 
     /**
@@ -97,6 +164,7 @@ public class Attendance extends javax.swing.JFrame {
         jLabel2.setText("SYSTEM MANAGER");
 
         jButton2.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
+        jButton2.setForeground(new java.awt.Color(0, 51, 51));
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/attendance resize.png"))); // NOI18N
         jButton2.setText("Attendance");
         jButton2.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -223,23 +291,21 @@ public class Attendance extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addGap(12, 12, 12)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(6, 6, 6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 1039, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(680, 680, 680)
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(110, 110, 110)
-                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 818, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 1000, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(850, 850, 850)
-                                .addComponent(jButton1))))))
+                        .addGap(680, 680, 680)
+                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(110, 110, 110)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 818, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 1000, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(850, 850, 850)
+                        .addComponent(jButton1))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
