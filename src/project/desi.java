@@ -236,10 +236,10 @@ public class desi extends javax.swing.JFrame {
         jButton2.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/attendance resize.png"))); // NOI18N
-        jButton2.setText("Attendance");
+        jButton2.setText("History");
         jButton2.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jButton2.setBorderPainted(false);
-        jButton2.setIconTextGap(15);
+        jButton2.setIconTextGap(35);
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton2ActionPerformed(evt);
@@ -251,7 +251,6 @@ public class desi extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jButton5, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jButton4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -262,7 +261,10 @@ public class desi extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(81, 81, 81)
                         .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(42, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -275,9 +277,9 @@ public class desi extends javax.swing.JFrame {
                 .addComponent(jButton4)
                 .addGap(36, 36, 36)
                 .addComponent(jButton5)
-                .addGap(27, 27, 27)
+                .addGap(32, 32, 32)
                 .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 242, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 237, Short.MAX_VALUE)
                 .addComponent(jButton6)
                 .addGap(156, 156, 156))
         );
@@ -310,16 +312,16 @@ public class desi extends javax.swing.JFrame {
 
         getContentPane().add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 0, 1048, -1));
 
-        remove.setText("Remove");
+        remove.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/remove (2).png"))); // NOI18N
         remove.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         remove.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 removeActionPerformed(evt);
             }
         });
-        getContentPane().add(remove, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 100, -1, 20));
+        getContentPane().add(remove, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 180, 50, 30));
 
-        edit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/edit (1) (1).png"))); // NOI18N
+        edit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/.png"))); // NOI18N
         edit.setText(" ");
         edit.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         edit.setIconTextGap(0);
@@ -328,16 +330,16 @@ public class desi extends javax.swing.JFrame {
                 editActionPerformed(evt);
             }
         });
-        getContentPane().add(edit, new org.netbeans.lib.awtextra.AbsoluteConstraints(1080, 100, 70, 30));
+        getContentPane().add(edit, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 180, 50, 30));
 
-        jButton13.setText("Add");
+        jButton13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/user (2).png"))); // NOI18N
         jButton13.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton13.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton13ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 100, -1, 20));
+        getContentPane().add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 180, 50, 30));
 
         jTable3.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -393,55 +395,54 @@ public class desi extends javax.swing.JFrame {
             jTable3.getColumnModel().getColumn(2).setResizable(false);
         }
 
-        getContentPane().add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 230, 970, 480));
+        getContentPane().add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 230, 970, 480));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel4.setText("Name");
         jLabel4.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jLabel4.setDisplayedMnemonicIndex(1);
-        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 180, -1, -1));
+        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 190, -1, 20));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
         jLabel6.setText("Work");
         jLabel6.setDisplayedMnemonicIndex(1);
-        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 180, -1, -1));
+        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 160, -1, -1));
 
         j1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 j1ActionPerformed(evt);
             }
         });
-        getContentPane().add(j1, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 180, 170, -1));
+        getContentPane().add(j1, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 188, 170, -1));
 
-        jButton1.setText("Update");
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/refresh (1).png"))); // NOI18N
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton1ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 100, 70, 20));
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(980, 180, 50, 30));
 
         jLabel7.setBackground(new java.awt.Color(255, 255, 255));
         jLabel7.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
         jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/search.png"))); // NOI18N
         jLabel7.setText("Search");
-        jLabel7.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 100, 70, 20));
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 110, 60, 20));
 
         search.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 searchActionPerformed(evt);
             }
         });
-        getContentPane().add(search, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 100, 170, -1));
+        getContentPane().add(search, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 110, 170, -1));
 
         j3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Head Chef", "Sous Chef", "Cook", "Head Waiter", "Waiter", "Dishwasher", "Cleaning Staff", " " }));
-        getContentPane().add(j3, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 180, 100, 20));
+        getContentPane().add(j3, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 160, 100, 20));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
         jLabel5.setText("ID");
-        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 180, -1, -1));
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(1140, 190, -1, -1));
 
         j2.setEditable(false);
         j2.setBorder(null);
@@ -451,7 +452,7 @@ public class desi extends javax.swing.JFrame {
                 j2ActionPerformed(evt);
             }
         });
-        getContentPane().add(j2, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 180, 170, 20));
+        getContentPane().add(j2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 190, 170, 20));
 
         j4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Working", "On Leave", "Terminated", "On Vacation", "Sick Leave", "No Status" }));
         j4.setSelectedIndex(5);
@@ -460,11 +461,11 @@ public class desi extends javax.swing.JFrame {
                 j4ActionPerformed(evt);
             }
         });
-        getContentPane().add(j4, new org.netbeans.lib.awtextra.AbsoluteConstraints(1140, 180, -1, 20));
+        getContentPane().add(j4, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 190, -1, 20));
 
         stat.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
         stat.setText("Status:");
-        getContentPane().add(stat, new org.netbeans.lib.awtextra.AbsoluteConstraints(1090, 180, -1, -1));
+        getContentPane().add(stat, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 190, -1, -1));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/HKW2 resize.jpg"))); // NOI18N
         jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));

@@ -25,10 +25,22 @@ public class Employee extends javax.swing.JFrame {
      */
     public Employee() {
         initComponents();
-               try {
+        try {
             Connection();
             loadTableData();
+            search.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+                public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                    searchTableFromDB(search.getText());
+                }
 
+                public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                    searchTableFromDB(search.getText());
+                }
+
+                public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                    searchTableFromDB(search.getText());
+                }
+            });
         } catch (SQLException ex) {
             Logger.getLogger(Attendance.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -73,7 +85,7 @@ public class Employee extends javax.swing.JFrame {
                 String Status = rs.getString("Status");
                 String Date = rs.getString("Date");
 
-                model.addRow(new Object[]{ name ,work , Department, Status, Date});
+                model.addRow(new Object[]{name, work, Department, Status, Date});
             }
 
         } catch (SQLException ex) {
@@ -81,7 +93,38 @@ public class Employee extends javax.swing.JFrame {
             ex.printStackTrace();
         }
     }
-   
+
+    private void searchTableFromDB(String keyword) {
+        String sql = "select Name, Work, Department, Status, Date from designator "
+                + "where Name like ? OR Work like ? OR Department like ? OR Status like ? OR Date like ? ";
+
+        try (PreparedStatement pst = con.prepareStatement(sql)) {
+            String searchPattern = "%" + keyword + "%";
+            pst.setString(1, searchPattern);
+            pst.setString(2, searchPattern);
+            pst.setString(3, searchPattern);
+            pst.setString(4, searchPattern);
+            pst.setString(5, searchPattern);
+
+            java.sql.ResultSet rs = pst.executeQuery();
+
+            DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+            model.setRowCount(0); // clear table
+
+            while (rs.next()) {
+                String name = rs.getString("Name");
+                String work = rs.getString("Work");
+                String dep = rs.getString("Department");
+                String stat = rs.getString("Status");
+                String date = rs.getString("Date");
+                model.addRow(new Object[]{name, work, dep, stat, date});
+            }
+
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Error Searching Data: " + ex.getMessage());
+            ex.printStackTrace();
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -103,7 +146,7 @@ public class Employee extends javax.swing.JFrame {
         jTable1 = new javax.swing.JTable();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        search = new javax.swing.JTextField();
         jButton14 = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
 
@@ -131,11 +174,11 @@ public class Employee extends javax.swing.JFrame {
         jButton2.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/attendance resize.png"))); // NOI18N
-        jButton2.setText("Attendance");
+        jButton2.setText("History");
         jButton2.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jButton2.setBorderPainted(false);
         jButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jButton2.setIconTextGap(15);
+        jButton2.setIconTextGap(35);
         jButton2.setPreferredSize(new java.awt.Dimension(185, 51));
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -236,26 +279,6 @@ public class Employee extends javax.swing.JFrame {
                 {null, null, null, null, null},
                 {null, null, null, null, null},
                 {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
                 {null, null, null, null, null}
             },
             new String [] {
@@ -304,24 +327,24 @@ public class Employee extends javax.swing.JFrame {
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 0, 1060, 77));
 
-        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+        search.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField1ActionPerformed(evt);
+                searchActionPerformed(evt);
             }
         });
-        getContentPane().add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 140, 170, 20));
+        getContentPane().add(search, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 130, 290, 40));
 
         jButton14.setBackground(new java.awt.Color(235, 235, 235));
         jButton14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/search.png"))); // NOI18N
         jButton14.setText("Search");
-        jButton14.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jButton14.setBorder(null);
         jButton14.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton14.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton14ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton14, new org.netbeans.lib.awtextra.AbsoluteConstraints(1250, 140, 80, 20));
+        getContentPane().add(jButton14, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 140, 80, 20));
 
         jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/HKW2 resize.jpg"))); // NOI18N
         getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 70, -1, 720));
@@ -345,9 +368,9 @@ public class Employee extends javax.swing.JFrame {
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here
-                dashboard dash =  new dashboard();
-                dash.setVisible(true);
-                this.dispose();
+        dashboard dash = new dashboard();
+        dash.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
@@ -363,9 +386,9 @@ public class Employee extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton14ActionPerformed
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void searchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_searchActionPerformed
 
     /**
      * @param args the command line arguments
@@ -417,6 +440,6 @@ public class Employee extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField search;
     // End of variables declaration//GEN-END:variables
 }
